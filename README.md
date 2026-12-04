@@ -1,5 +1,11 @@
 # strictly
 
+[![npm core](https://img.shields.io/npm/v/@martinsuii/strictly?label=%40martinsuii%2Fstrictly&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly)
+[![npm ws](https://img.shields.io/npm/v/@martinsuii/strictly-ws?label=%40martinsuii%2Fstrictly-ws&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-ws)
+[![npm client](https://img.shields.io/npm/v/@martinsuii/strictly-client?label=%40martinsuii%2Fstrictly-client&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-client)
+[![license](https://img.shields.io/npm/l/@martinsuii/strictly?color=green)](LICENSE)
+[![tests](https://img.shields.io/badge/tests-219%20passing-brightgreen)](packages/strictly/test)
+
 Modular anti-cheat for Node.js multiplayer games: **client telemetry**, a
 **WebSocket transport guard**, and an **authoritative server engine**.
 
@@ -7,17 +13,25 @@ Modular anti-cheat for Node.js multiplayer games: **client telemetry**, a
 npm install @martinsuii/strictly @martinsuii/strictly-ws @martinsuii/strictly-client
 ```
 
-| Package | What it does | Runtime deps |
-| --- | --- | --- |
-| [`@martinsuii/strictly`](packages/strictly) | Clock/speed-hack, replay/nonce, rate, physics and state validation; decaying suspicion; structured events | none |
-| [`@martinsuii/strictly-ws`](packages/strictly-ws) | Upgrade gate, frame caps, strict schemas, HMAC envelopes, replay windows, heartbeats, backpressure | none (`ws` optional peer) |
-| [`@martinsuii/strictly-client`](packages/strictly-client) | Visibility/input/frame/tamper signals, batched telemetry, friction ladder, transport | none |
+| Package | What it does | npm | Runtime deps |
+| --- | --- | --- | --- |
+| **@martinsuii/strictly** ([source](packages/strictly)) | Clock/speed-hack, replay/nonce, rate, physics and state validation; decaying suspicion; structured events | [npm](https://www.npmjs.com/package/@martinsuii/strictly) | none |
+| **@martinsuii/strictly-ws** ([source](packages/strictly-ws)) | Upgrade gate, frame caps, strict schemas, HMAC envelopes, replay windows, heartbeats, backpressure | [npm](https://www.npmjs.com/package/@martinsuii/strictly-ws) | none (`ws` optional peer) |
+| **@martinsuii/strictly-client** ([source](packages/strictly-client)) | Visibility/input/frame/tamper signals, batched telemetry, friction ladder, transport | [npm](https://www.npmjs.com/package/@martinsuii/strictly-client) | none |
 
 > **Trust model in one line:** client checks are *untrusted telemetry*, tagged
 > `source: "client"` and capped below the `kick` verdict. Only server-observed
 > evidence can punish.
 
 ## Install
+
+```bash
+npm install @martinsuii/strictly        # authoritative server engine
+npm install @martinsuii/strictly-ws     # WebSocket transport guard
+npm install @martinsuii/strictly-client # browser telemetry & friction
+```
+
+For development:
 
 ```bash
 npm install        # Node >= 22.6 for the dev/test loop

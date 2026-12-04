@@ -4,7 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-04
+
+### Published
+
+- `@martinsuii/strictly@0.1.0` — <https://www.npmjs.com/package/@martinsuii/strictly>
+- `@martinsuii/strictly-ws@0.1.0` — <https://www.npmjs.com/package/@martinsuii/strictly-ws>
+- `@martinsuii/strictly-client@0.1.0` — <https://www.npmjs.com/package/@martinsuii/strictly-client>
+
+All three packages are dual ESM/CJS with zero runtime dependencies and were
+verified by installing from the public registry and importing via both module
+systems.
 
 ### Added
 

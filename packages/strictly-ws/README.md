@@ -1,5 +1,8 @@
 # @martinsuii/strictly-ws
 
+[![npm](https://img.shields.io/npm/v/@martinsuii/strictly-ws?color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-ws)
+[![license](https://img.shields.io/npm/l/@martinsuii/strictly-ws?color=green)](../../LICENSE)
+
 WebSocket transport guard for `@martinsuii/strictly`: everything that must be
 true *before* application code sees a frame.
 
@@ -24,6 +27,8 @@ npm install @martinsuii/strictly-ws
 # optional, only for the ws binding:
 npm install ws
 ```
+
+Package page: <https://www.npmjs.com/package/@martinsuii/strictly-ws>
 
 ## Quick start
 

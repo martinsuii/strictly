@@ -1,5 +1,8 @@
 # @martinsuii/strictly
 
+[![npm](https://img.shields.io/npm/v/@martinsuii/strictly?color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly)
+[![license](https://img.shields.io/npm/l/@martinsuii/strictly?color=green)](../../LICENSE)
+
 Authoritative server-side anti-cheat engine for Node.js: clock skew/speed-hack
 detection, sequence/nonce replay protection, token-bucket rate limiting,
 physics plausibility, declarative state rules, and decaying suspicion scoring
@@ -14,6 +17,8 @@ that emits one structured event per detection.
 ```bash
 npm install @martinsuii/strictly
 ```
+
+Package page: <https://www.npmjs.com/package/@martinsuii/strictly>
 
 ## Quick start
 

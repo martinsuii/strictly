@@ -1,5 +1,8 @@
 # @martinsuii/strictly-client
 
+[![npm](https://img.shields.io/npm/v/@martinsuii/strictly-client?color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-client)
+[![license](https://img.shields.io/npm/l/@martinsuii/strictly-client?color=green)](../../LICENSE)
+
 Browser telemetry and friction for `@martinsuii/strictly`. Zero runtime
 dependencies, SSR-safe (no `window` access at import time), and built on a
 structural DOM subset so it can be tested without JSDOM.
@@ -26,6 +29,8 @@ structural DOM subset so it can be tested without JSDOM.
 ```bash
 npm install @martinsuii/strictly-client
 ```
+
+Package page: <https://www.npmjs.com/package/@martinsuii/strictly-client>
 
 ## Quick start
 
