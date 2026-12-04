@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.DS_Store
+*.log
+
+# generated demo bundle (npm run example:build)
+examples/echo-game/public/app.js
+examples/echo-game/public/app.js.map

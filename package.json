@@ -1,0 +1,35 @@
+{
+  "name": "strictly-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular Node.js anti-cheat toolkit: client telemetry, WebSocket session guarding, and authoritative server-side validation.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "clean": "node scripts/clean.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "pretest": "npm run build",
+    "test": "node --test \"packages/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.mjs\" \"packages/*/test/**/*.test.cjs\"",
+    "test:watch": "node --test --watch \"packages/*/test/**/*.test.ts\"",
+    "test:core": "node --test \"packages/strictly/test/**/*.test.ts\"",
+    "bench": "node --expose-gc bench/validate.bench.ts",
+    "example": "npm run example:build && node --experimental-strip-types examples/echo-game/server.ts",
+    "verify": "npm run typecheck && npm run build && npm test && npm run cheat",
+    "example:build": "node examples/echo-game/build.mjs",
+    "cheat": "node --experimental-strip-types examples/headless-cheat.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.0",
+    "ws": "^8.23.1"
+  }
+}

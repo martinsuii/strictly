@@ -1,0 +1,54 @@
+{
+  "name": "@martinsuii/strictly-client",
+  "version": "0.1.0",
+  "description": "Browser-side telemetry and friction for strictly. All signals are untrusted hints that feed server-side corroboration; never a security boundary.",
+  "keywords": [
+    "anti-cheat",
+    "telemetry",
+    "browser",
+    "client"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "clean": "node ../../scripts/clean.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/martinsuii/strictly.git",
+    "directory": "packages/strictly-client"
+  },
+  "homepage": "https://github.com/martinsuii/strictly#readme",
+  "bugs": {
+    "url": "https://github.com/martinsuii/strictly/issues"
+  }
+}

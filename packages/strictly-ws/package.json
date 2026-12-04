@@ -1,0 +1,76 @@
+{
+  "name": "@martinsuii/strictly-ws",
+  "version": "0.1.0",
+  "description": "WebSocket transport guard for strictly: upgrade checks, frame caps, schema validation, sequence/nonce replay protection, heartbeats and outbound backpressure.",
+  "keywords": [
+    "anti-cheat",
+    "websocket",
+    "ws",
+    "backpressure",
+    "replay-protection"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./ws": {
+      "import": {
+        "types": "./dist/esm/ws-binding.d.ts",
+        "default": "./dist/esm/ws-binding.js"
+      },
+      "require": {
+        "types": "./dist/cjs/ws-binding.d.ts",
+        "default": "./dist/cjs/ws-binding.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "ws": "^8.18.0"
+  },
+  "peerDependenciesMeta": {
+    "ws": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@martinsuii/strictly": "0.1.0"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "clean": "node ../../scripts/clean.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/martinsuii/strictly.git",
+    "directory": "packages/strictly-ws"
+  },
+  "homepage": "https://github.com/martinsuii/strictly#readme",
+  "bugs": {
+    "url": "https://github.com/martinsuii/strictly/issues"
+  }
+}
