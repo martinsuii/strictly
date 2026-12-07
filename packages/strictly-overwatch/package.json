@@ -1,0 +1,48 @@
+{
+  "name": "@martinsuii/strictly-overwatch",
+  "version": "0.1.0",
+  "description": "Behavioural overwatch for strictly: learns a player's performance baseline from trusted match results, detects sudden implausible skill jumps, and signals the host through the core engine.",
+  "keywords": [
+    "anti-cheat",
+    "overwatch",
+    "behavioural",
+    "behavioral",
+    "anomaly-detection",
+    "statistics",
+    "multiplayer"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@martinsuii/strictly": "0.1.0"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "clean": "node ../../scripts/clean.mjs"
+  }
+}

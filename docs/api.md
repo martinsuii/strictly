@@ -145,3 +145,32 @@ Returns `{ send(type, payload?), close(), state, seq, reconnectAttempts }`.
 Options: `url`, `protocols`, `factory`, `now`, `nonce`, `signer`,
 `heartbeatIntervalMs`, `reconnect`, `onOpen`, `onFrame`, `onClose`, `onError`.
 `canonicalJson` matches the server's canonicalisation exactly.
+
+## `@martinsuii/strictly-overwatch`
+
+Behavioural anomaly detection. Consumes trusted match results, learns a baseline,
+and emits advisory signals. Requires `@martinsuii/strictly` for engine attachment
+and shared types.
+
+### `new OverwatchMonitor(options)`
+
+| Option | Type | Notes |
+| --- | --- | --- |
+| `engine` | structural `StrictlyEngine` | Attach immediately; signals forwarded via `recordSignal()` |
+| `sessionFor` | `(playerId) => SessionId \| null` | Maps players to engine sessions |
+| `config` | `Partial<OverwatchConfig>` | Merged over `defaultOverwatchConfig`, clamped, frozen |
+| `now` | `() => number` | Clock injection |
+| `sink` | `(event) => void` | Initial subscriber |
+| `forwardToEngine` | `boolean` | Defaults to `config.forwardToEngine` |
+
+Methods: `recordMatch(playerId, sample)`, `assess(playerId)`,
+`baseline(playerId)`, `history(playerId)`, `acknowledge(playerId)`,
+`reset(playerId)`, `attach(engine, opts)`, `detach()`, `on(sink)`,
+`recent(limit)`, `drain()`, `dispose()`, `playerCount`, `configView`.
+
+Signals: `overwatch.skill_jump`, `overwatch.win_streak`, `overwatch.unbeaten`,
+`overwatch.peak_metric`, `overwatch.too_consistent`. Events:
+`overwatch.signal`, `overwatch.assessment`, `overwatch.reset`,
+`overwatch.acknowledged`.
+
+Verdicts: `normal | watch | review | flag` — no `kick`, no ban, ever.

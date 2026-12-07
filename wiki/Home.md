@@ -16,6 +16,7 @@ into three packages you can adopt independently:
 - **[Core Engine](Core-Engine)** — guards, suspicion scoring, events
 - **[WebSocket Guard](WebSocket-Guard)** — upgrade, frames, auth, replay
 - **[Client Telemetry](Client-Telemetry)** — signals, reporting, friction
+- **[Overwatch](Overwatch)** — behavioural baselines and sudden skill-jump signals
 - **[Threat Model](Threat-Model)** — what each detection proves (and doesn't)
 - **[Operations](Operations)** — metrics, tuning, escalation policy
 - **[FAQ](FAQ)** — common questions and gotchas

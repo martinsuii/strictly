@@ -4,7 +4,7 @@
 [![npm ws](https://img.shields.io/npm/v/@martinsuii/strictly-ws?label=%40martinsuii%2Fstrictly-ws&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-ws)
 [![npm client](https://img.shields.io/npm/v/@martinsuii/strictly-client?label=%40martinsuii%2Fstrictly-client&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-client)
 [![license](https://img.shields.io/npm/l/@martinsuii/strictly?color=green)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-219%20passing-brightgreen)](packages/strictly/test)
+[![tests](https://img.shields.io/badge/tests-243%20passing-brightgreen)](packages/strictly/test)
 
 Modular anti-cheat for Node.js multiplayer games: **client telemetry**, a
 **WebSocket transport guard**, and an **authoritative server engine**.
@@ -18,6 +18,7 @@ npm install @martinsuii/strictly @martinsuii/strictly-ws @martinsuii/strictly-cl
 | **@martinsuii/strictly** ([source](packages/strictly)) | Clock/speed-hack, replay/nonce, rate, physics and state validation; decaying suspicion; structured events | [npm](https://www.npmjs.com/package/@martinsuii/strictly) | none |
 | **@martinsuii/strictly-ws** ([source](packages/strictly-ws)) | Upgrade gate, frame caps, strict schemas, HMAC envelopes, replay windows, heartbeats, backpressure | [npm](https://www.npmjs.com/package/@martinsuii/strictly-ws) | none (`ws` optional peer) |
 | **@martinsuii/strictly-client** ([source](packages/strictly-client)) | Visibility/input/frame/tamper signals, batched telemetry, friction ladder, transport | [npm](https://www.npmjs.com/package/@martinsuii/strictly-client) | none |
+| **@martinsuii/strictly-overwatch** ([source](packages/strictly-overwatch)) | Behavioural baseline + sudden skill-jump detection; signals your game through the core engine | [npm](https://www.npmjs.com/package/@martinsuii/strictly-overwatch) | none (peer: strictly) |
 
 > **Trust model in one line:** client checks are *untrusted telemetry*, tagged
 > `source: "client"` and capped below the `kick` verdict. Only server-observed
@@ -29,13 +30,14 @@ npm install @martinsuii/strictly @martinsuii/strictly-ws @martinsuii/strictly-cl
 npm install @martinsuii/strictly        # authoritative server engine
 npm install @martinsuii/strictly-ws     # WebSocket transport guard
 npm install @martinsuii/strictly-client # browser telemetry & friction
+npm install @martinsuii/strictly-overwatch # behavioural anomaly signals
 ```
 
 For development:
 
 ```bash
 npm install        # Node >= 22.6 for the dev/test loop
-npm run verify     # typecheck + dual build + 219 tests + attacker scenarios
+npm run verify     # typecheck + dual build + 243 tests + attacker scenarios
 npm run example    # browser demo on http://localhost:8080
 npm run bench      # ingest / frame-parse / HMAC throughput
 ```
@@ -75,6 +77,7 @@ telemetry into `engine.recordSignal()` for corroboration — never for punishmen
 packages/strictly          core engine (types, 8 guards, engine, tests)
 packages/strictly-ws       transport guard + ws binding + tests
 packages/strictly-client   browser signals, reporter, friction, transport
+packages/strictly-overwatch behavioural baselines + skill-jump signals
 examples/echo-game         runnable HTTP + WS + browser demo
 examples/headless-cheat.ts scripted attacker / smoke test
 bench/                     micro-benchmarks
@@ -97,7 +100,7 @@ wiki/                      GitHub wiki source pages
 ```bash
 npm run typecheck   # strict TS, exactOptionalPropertyTypes, noUncheckedIndexedAccess
 npm run build       # dist/esm + dist/cjs for all three packages
-npm test            # 219 tests: unit, integration, ESM/CJS interop
+npm test            # 243 tests: unit, integration, ESM/CJS interop
 npm run cheat       # replay → 1008, clock speedup → escalation, oversized → 1009
 ```
 

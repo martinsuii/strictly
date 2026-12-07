@@ -6,6 +6,7 @@
 - [Core Engine](Core-Engine)
 - [WebSocket Guard](WebSocket-Guard)
 - [Client Telemetry](Client-Telemetry)
+- [Overwatch](Overwatch)
 - [Threat Model](Threat-Model)
 - [Operations](Operations)
 - [FAQ](FAQ)

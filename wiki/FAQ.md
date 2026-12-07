@@ -59,7 +59,7 @@ Lower the half-life or raise weights — but tune against real traffic first.
 ### How do I test without waiting on timers?
 
 Every guard accepts an injected `now`. `HeartbeatMonitor`, `WsGuard.tick()` and
-`FrictionController.tick()` let tests drive time deterministically. The repo's 219
+`FrictionController.tick()` let tests drive time deterministically. The repo's 243
 tests do exactly that.
 
 ### Does it work with browsers that lack Web Crypto?
