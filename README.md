@@ -100,7 +100,7 @@ wiki/                      GitHub wiki source pages
 
 ```bash
 npm run typecheck   # strict TS, exactOptionalPropertyTypes, noUncheckedIndexedAccess
-npm run build       # dist/esm + dist/cjs for all three packages
+npm run build       # dist/esm + dist/cjs for all four packages
 npm test            # 243 tests: unit, integration, ESM/CJS interop
 npm run cheat       # replay → 1008, clock speedup → escalation, oversized → 1009
 ```

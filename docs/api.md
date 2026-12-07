@@ -1,10 +1,11 @@
 # API reference
 
-Three packages, all dual ESM/CJS with `types` conditions:
+Four packages, all dual ESM/CJS with `types` conditions:
 
 - `@martinsuii/strictly` — authoritative server engine
 - `@martinsuii/strictly-ws` — WebSocket transport guard
 - `@martinsuii/strictly-client` — browser telemetry and friction
+- `@martinsuii/strictly-overwatch` — behavioural anomaly detection
 
 Type-only imports are available from `@martinsuii/strictly/types`.
 

@@ -92,6 +92,30 @@ It is isolated: the error is reported through `onListenerError` (as a
 `listener_error` event) and validation continues. One bad sink cannot drop frames
 for everyone.
 
+### What does Overwatch do, and can it ban anyone?
+
+Overwatch is the behavioural layer (`@martinsuii/strictly-overwatch`). You feed it
+finished match results; it learns a per-player median/MAD baseline and emits
+`overwatch.signal` once when recent play is statistically implausible. It has no
+ban capability, never touches sockets or state, and its evidence is forwarded to
+the core engine through `recordSignal()` (clamped below `kick`). Your game decides
+what happens next.
+
+### Overwatch flagged a player who just improved. Why?
+
+It is correlation, not evidence. Gradual improvement should not trigger it: rising
+ramps are excluded from `too_consistent`, the baseline window moves with the
+player, and always-strong players have a high baseline (z ≈ 0). Smurfs, returning
+players, rank/mode changes and small samples can still look like a sudden jump.
+Tune `minBaselineSamples`, `recentWindow` and `signalAt`, and treat `flag` as
+"review this player".
+
+### Does Overwatch need the core engine?
+
+It depends on `@martinsuii/strictly` for shared types and, functionally, for
+attachment: signals are delivered through `engine.recordSignal()`. You can still
+use it standalone via `on()` and call `attach()` later (or never).
+
 ### Where do I report bugs?
 
 https://github.com/martinsuii/strictly/issues

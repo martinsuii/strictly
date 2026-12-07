@@ -22,6 +22,10 @@ counter in the `accept()` branch.
 
 From `TelemetryClient`: `stats.{queued,dropped,sent,frames}`.
 
+From `OverwatchMonitor`: `overwatch.signal` counts by `verdict`/`code`,
+`overwatch.assessment` verdict transitions, share of players currently latched
+(`assess(playerId)?.latched`), and the risk distribution from stored assessments.
+
 ## Tuning starting points
 
 | Knob | Default | Guidance |
@@ -38,16 +42,24 @@ From `TelemetryClient`: `stats.{queued,dropped,sent,frames}`.
 | `suspicion.thresholds.kick` | 85 | Tune only after reviewing a week of events |
 | `sessions.maxSessions` | 10 000 | Per-process; divide your expected CCU by workers |
 | `sessions.sweepBudget` | 256 | Lower for very tight frame budgets |
+| `overwatch.minBaselineSamples` | 8 | Raise for small player pools; never below 5 |
+| `overwatch.recentWindow` | 5 | 3 for fast detection, 8+ to be quieter |
+| `overwatch.signalAt` | "review" | Set to "flag" during a shadow rollout |
+| `overwatch.metricThresholds` | `{}` | Add accuracy/K-D only after measuring real baselines |
+| `overwatch.latchMs` | 0 | 0 = hold until acknowledged; set e.g. 24 h for auto-expiry |
 
 ## Escalation workflow
 
 1. **Shadow mode.** Run with `kick` unreachable in practice (raise thresholds or
    ignore the verdict) for 1–2 weeks. Dashboard every event type.
 2. **Alert on rate, not on single events.** E.g. `clock_speed_anomaly` above N per
-   1 000 sessions.
+   1 000 sessions; `overwatch.signal` above N per 1 000 matches.
 3. **Enable `throttle`.** Server-side rate limits only; no player-visible effect.
-4. **Enable `review`.** Queue sessions for human/offline inspection.
+4. **Enable `review`.** Queue sessions and overwatch signals for human/offline
+   inspection.
 5. **Enable `kick`** only for server-sourced evidence, with an appeal path.
+
+Behavioural signals should *feed* this queue, never bypass it.
 
 ## Incident response
 

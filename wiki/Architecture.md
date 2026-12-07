@@ -1,6 +1,6 @@
 # Architecture
 
-## Three packages, one trust boundary
+## Four packages, one trust boundary
 
 ```
 ┌────────────────────┐
@@ -27,12 +27,21 @@
 │  State rules       │    host rules over proposed state
 │  Suspicion         │    decaying score → allow/warn/throttle/review/kick
 │  EventBus          │    structured events, bounded ring, isolated sinks
+└─────────▲──────────┘
+          │ recordSignal() — untrusted telemetry, clamped below kick
+┌─────────┴──────────┐
+│ strictly-overwatch │  behavioural: match results → median/MAD baseline
+│  skill_jump        │    sudden implausible improvement
+│  win_streak        │    perfect streak against a losing baseline
+│  unbeaten          │    no losses in retained history
+│  peak_metric       │    accuracy/K-D outliers
+│  too_consistent    │    machine-like repetition
 └────────────────────┘
 ```
 
-Key consequence: **nothing in `strictly-client` is trusted**, and nothing in
-`strictly-ws` needs game knowledge. The core engine is the only place that
-decides verdicts.
+Key consequence: **nothing in `strictly-client` is trusted**, nothing in
+`strictly-ws` needs game knowledge, and **overwatch is advisory**. The core engine
+is the only place that decides verdicts.
 
 ## Why the split?
 
@@ -41,6 +50,9 @@ decides verdicts.
   binding; a browser bundle imports client only.
 - **Failure isolation.** Schema/byte/auth failures never reach game code; a
   throwing rule or event sink never breaks the socket loop.
+- **Behavioural is optional and decoupled.** Overwatch consumes match results the
+  host already trusts and talks to the engine through one method
+  (`recordSignal`), so it can be added or removed without touching the hot path.
 - **Testability.** Every guard is a plain class with an injected clock. The
   suite runs without JSDOM, without a network, and without timers where possible.
 

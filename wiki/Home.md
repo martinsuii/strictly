@@ -1,18 +1,19 @@
 # Welcome to the strictly wiki
 
 `strictly` is a modular anti-cheat toolkit for Node.js multiplayer games, split
-into three packages you can adopt independently:
+into four packages you can adopt independently:
 
 | Package | Role |
 | --- | --- |
 | `@martinsuii/strictly` | Authoritative server engine |
 | `@martinsuii/strictly-ws` | WebSocket transport guard |
 | `@martinsuii/strictly-client` | Browser telemetry & friction |
+| `@martinsuii/strictly-overwatch` | Behavioural baseline & skill-jump signals |
 
 ## Start here
 
 - **[Getting Started](Getting-Started)** — install, first session, first verdict
-- **[Architecture](Architecture)** — how the three packages compose
+- **[Architecture](Architecture)** — how the four packages compose
 - **[Core Engine](Core-Engine)** — guards, suspicion scoring, events
 - **[WebSocket Guard](WebSocket-Guard)** — upgrade, frames, auth, replay
 - **[Client Telemetry](Client-Telemetry)** — signals, reporting, friction
@@ -21,11 +22,15 @@ into three packages you can adopt independently:
 - **[Operations](Operations)** — metrics, tuning, escalation policy
 - **[FAQ](FAQ)** — common questions and gotchas
 
-## The one rule that matters
+## The two rules that matter
 
 > Client-side checks are **telemetry, not a security boundary**. They are tagged
 > `source: "client"`, weighted low, and clamped below the `kick` threshold. Only
 > server-observed evidence can punish a player.
+
+> Behavioural signals are **correlation, not evidence**. Overwatch tells you who
+> is worth looking at; it never bans, and its evidence is forwarded to the core
+> engine as untrusted telemetry.
 
 ## Quick taste
 

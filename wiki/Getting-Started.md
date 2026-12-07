@@ -12,6 +12,8 @@
 
 ```bash
 npm install @martinsuii/strictly @martinsuii/strictly-ws @martinsuii/strictly-client
+# optional behavioural layer:
+npm install @martinsuii/strictly-overwatch
 # optional, only if you use the ws binding:
 npm install ws
 ```
@@ -117,6 +119,32 @@ for (const record of frame.events) {
 ```
 
 These signals are clamped below `kick` by design.
+
+## Add behavioural overwatch (optional)
+
+Overwatch learns each player's baseline from finished matches and forwards a
+signal into the engine when recent play is statistically implausible.
+
+```ts
+import { OverwatchMonitor } from "@martinsuii/strictly-overwatch";
+
+const overwatch = new OverwatchMonitor({
+  engine,                                        // signals go to recordSignal()
+  sessionFor: (playerId) => sessions.get(playerId) ?? null,
+});
+
+overwatch.on((event) => {
+  if (event.type === "overwatch.signal") {
+    moderation.escalate(event.playerId, event.signals); // your call, not ours
+  }
+});
+
+// after each authoritative match result:
+overwatch.recordMatch(playerId, { outcome: "win", performance: 91 });
+```
+
+It fires **once** at `review` risk, then latches until `acknowledge()` /
+`reset()`. See **[Overwatch](Overwatch)** for detectors and tuning.
 
 ## Run the demo
 

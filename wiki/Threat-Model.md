@@ -23,6 +23,7 @@ client binary and never violates server-side rules.
 | Denial of service | Frame floods, 100 MB frames, nonce floods | Pre-parse byte cap, depth/key caps, bounded queues, token buckets, bounded nonce cache | L3/L4 bandwidth is out of scope |
 | Elevation of privilege | Speed hack, teleport, replay | Server-side clock ratio, physics plausibility, replay window, state rules | A cheat that moves legally is invisible |
 | Automation | Scripted input | Client cadence hints + server rate/sequence/physics correlation | Hints are forgeable |
+| Statistical outlier | Ten bad matches, then five elite ones | `strictly-overwatch` median/MAD baseline, robust z-score, streak and consistency detectors | Cannot separate a cheater from a smurf, rank change or genuine improvement |
 | Desync abuse | Teleport via lag | Prediction error + snap distance + dt bounds | Legitimate lag triggers the same signals |
 
 ## Detection notes and false positives
@@ -41,6 +42,12 @@ client binary and never violates server-side rules.
 - **Devtools hint** — pure heuristic, `info` severity.
 - **Rate limits** — a legitimate client with a bursty input buffer can exhaust a
   bucket. Size `capacity` to your real one-second burst, not your average.
+- **Behavioural `skill_jump`** — the most false-positive-prone signal in the
+  toolkit. It is deliberately quiet: gradual improvement is excluded, always-
+  strong players have a high baseline (z ≈ 0), and new accounts are ignored until
+  `minBaselineSamples` matches exist. Still treat `flag` as "look at this player",
+  never as a ban. Smurfs, returns after a break, and rank/mode changes all look
+  the same statistically.
 - **Uniform cadence** — replay/recording tools produce it, but so do metronomes,
   rhythm games and some input pipelines. Corroborate.
 
@@ -59,6 +66,8 @@ client binary and never violates server-side rules.
 4. `kick` — only when **server-sourced** violations cross the score threshold.
 
 Client telemetry must never cause `kick`; `engine.recordSignal()` enforces this.
+The same applies to behavioural evidence: overwatch's strongest verdict is
+`flag`, and its evidence reaches the engine through the same clamped channel.
 
 ## Abuse-case checklist
 
