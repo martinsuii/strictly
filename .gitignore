@@ -8,3 +8,9 @@ coverage/
 # generated demo bundle (npm run example:build)
 examples/echo-game/public/app.js
 examples/echo-game/public/app.js.map
+
+# local credentials and packed artifacts (never commit these)
+.npmrc
+.env
+.env.*
+*.tgz
