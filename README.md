@@ -3,6 +3,7 @@
 [![npm core](https://img.shields.io/npm/v/@martinsuii/strictly?label=%40martinsuii%2Fstrictly&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly)
 [![npm ws](https://img.shields.io/npm/v/@martinsuii/strictly-ws?label=%40martinsuii%2Fstrictly-ws&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-ws)
 [![npm client](https://img.shields.io/npm/v/@martinsuii/strictly-client?label=%40martinsuii%2Fstrictly-client&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-client)
+[![npm overwatch](https://img.shields.io/npm/v/@martinsuii/strictly-overwatch?label=%40martinsuii%2Fstrictly-overwatch&color=4cc2ff)](https://www.npmjs.com/package/@martinsuii/strictly-overwatch)
 [![license](https://img.shields.io/npm/l/@martinsuii/strictly?color=green)](LICENSE)
 [![tests](https://img.shields.io/badge/tests-243%20passing-brightgreen)](packages/strictly/test)
 
