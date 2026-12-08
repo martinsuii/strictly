@@ -9,6 +9,7 @@ const { StrictlyEngine, ClockGuard } = require("@martinsuii/strictly");
 const { FrameGuard, s } = require("@martinsuii/strictly-ws");
 const { TelemetryClient, FrictionController } = require("@martinsuii/strictly-client");
 const { OverwatchMonitor } = require("@martinsuii/strictly-overwatch");
+const { MirageMonitor } = require("@martinsuii/strictly-mirage");
 
 test("CJS: all packages require successfully", () => {
   assert.equal(typeof StrictlyEngine, "function");
@@ -17,6 +18,7 @@ test("CJS: all packages require successfully", () => {
   assert.equal(typeof TelemetryClient, "function");
   assert.equal(typeof FrictionController, "function");
   assert.equal(typeof OverwatchMonitor, "function");
+  assert.equal(typeof MirageMonitor, "function");
 });
 
 test("CJS: engine and frame guard work", () => {

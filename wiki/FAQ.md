@@ -116,6 +116,23 @@ It depends on `@martinsuii/strictly` for shared types and, functionally, for
 attachment: signals are delivered through `engine.recordSignal()`. You can still
 use it standalone via `on()` and call `attach()` later (or never).
 
+### What is Mirage, and can it ban anyone?
+
+Mirage (`@martinsuii/strictly-mirage`) deploys short-lived **invisible decoys**
+with real hitboxes for sessions already above a suspicion floor. Cheats that
+enumerate entities or snap at invisible targets hit them; the official client
+drops everything flagged `hidden: true` (`filterHiddenEntities()`). A clean hit is
+reported through `engine.reportServerEvidence()` as trusted server evidence (40
+points by default — immediate `review`), but it never bans and never blocks
+movement. A human should still confirm: blind fire can hit a canary.
+
+### Why do my legitimate players see invisible enemies?
+
+They should not. Mirage canaries are flagged `hidden: true` and the official
+client must filter them in rendering, collision, aim assist, audio and UI. If a
+player reports invisible enemies, your client is leaking the decoys — fix that
+before enabling mirage outside `shadowMode`, or every leak looks like cheating.
+
 ### Where do I report bugs?
 
 https://github.com/martinsuii/strictly/issues

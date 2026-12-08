@@ -37,6 +37,7 @@ be combined.
 | **Speed hacking** | 2× client clock | Ratio of client elapsed vs server elapsed, jitter-aware tolerance, sustained-sample requirement | Clock tampering that tracks real time exactly is invisible |
 | **Replay / inject** | Re-sending a valid frame | Per-stream 64-bit replay window + nonce TTL cache | Frames replayed inside the window are accepted by design |
 | **Automation** | Scripted input | Client cadence hints + server-side rate/sequence/physics correlation | Hints are trivially forged; never punish on them alone |
+| **Entity enumeration / aimbot** | ESP overlay, aim snap at invisible targets | `strictly-mirage` hidden canaries with real hitboxes; server-observed hit/aim/avoid evidence via `reportServerEvidence()` | Blind fire can hit a canary; the official client must filter `hidden` entities |
 
 ## Detection notes and false positives
 
@@ -54,6 +55,13 @@ be combined.
 - **Devtools hint** — pure heuristic; expect noise. Kept `info`.
 - **Rate limiting** — a legitimate client with a bursty input buffer can trip the
   action bucket; tune `refillPerSecond` to your real frame budget.
+- **Mirage canary hits** — strong but inferential. A legitimate player can
+  blind-fire through a hidden hitbox, and third-party HUDs may read entities the
+  official client ignores. Keep mirage behind `suspicionFloor`, run `shadowMode`
+  first, and require human review for `flag`-level outcomes.
+- **Hidden-entity leaks** — if the official client renders, collides with, or
+  aim-assists onto a `hidden: true` entity, every legit player looks like a
+  cheater. `filterHiddenEntities()` exists for this contract; test each path.
 
 ## Non-goals
 

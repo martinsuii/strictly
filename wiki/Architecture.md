@@ -37,11 +37,21 @@
 │  peak_metric       │    accuracy/K-D outliers
 │  too_consistent    │    machine-like repetition
 └────────────────────┘
+
+┌────────────────────┐
+│  strictly-mirage   │  decoys: invisible canaries, real hitboxes
+│  decorate()        │    hidden: true entities merged into broadcast state
+│  onShot()          │    ray → hit / near-miss on a canary
+│  onAim()/onMove()  │    sustained aim, invisible-obstacle skirting
+└─────────┬──────────┘
+          │ reportServerEvidence() — trusted, source: "server"
+          ▼
+     (core engine)
 ```
 
 Key consequence: **nothing in `strictly-client` is trusted**, nothing in
-`strictly-ws` needs game knowledge, and **overwatch is advisory**. The core engine
-is the only place that decides verdicts.
+`strictly-ws` needs game knowledge, **overwatch is advisory**, and **mirage
+provides hints**. The core engine is the only place that decides verdicts.
 
 ## Why the split?
 
@@ -53,6 +63,8 @@ is the only place that decides verdicts.
 - **Behavioural is optional and decoupled.** Overwatch consumes match results the
   host already trusts and talks to the engine through one method
   (`recordSignal`), so it can be added or removed without touching the hot path.
+- **Decoys are optional and gated.** Mirage only deploys for sessions above a
+  suspicion floor, and its evidence enters through `reportServerEvidence`.
 - **Testability.** Every guard is a plain class with an injected clock. The
   suite runs without JSDOM, without a network, and without timers where possible.
 

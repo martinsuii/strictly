@@ -8,6 +8,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `@martinsuii/strictly-mirage`: invisible canary decoys with real hitboxes
+  (`entity`/`obstacle`/`pickup`) for sessions above a suspicion floor.
+  Deterministic bounded spawning, TTL, placement away from real entities,
+  ray/AABB + ray/capsule hit tests, near-miss aim snap, sustained-aim and
+  invisible-obstacle avoidance detectors, and server-sourced evidence forwarding.
+  Never blocks movement, never absorbs damage, never bans. 31 tests.
+- Core: `engine.reportServerEvidence(sessionId, evidence, at?)` and the
+  `server_evidence` event (`source: "server"`), so host modules can contribute
+  trusted evidence without the client-telemetry clamp. 2 tests.
+- Client: `filterHiddenEntities()` / `isVisibleEntity()` so official clients
+  cannot render mirage canaries. 5 tests.
 - `@martinsuii/strictly-overwatch`: behavioural anomaly detection with median/MAD
   baselines, skill-jump/win-streak/unbeaten/metric/consistency detectors,
   per-detector contribution decay, one-shot signal latch, and direct

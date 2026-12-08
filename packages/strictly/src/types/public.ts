@@ -70,6 +70,7 @@ export type {
   InputJitterDetail,
   PhysicsViolationDetail,
   StateViolationDetail,
+  ServerEvidenceDetail,
   HeartbeatMissedDetail,
   SuspicionRaisedDetail,
   VerdictEscalatedDetail,
@@ -88,6 +89,7 @@ export type {
   InputJitterEvent,
   PhysicsViolationEvent,
   StateViolationEvent,
+  ServerEvidenceEvent,
   HeartbeatMissedEvent,
   SuspicionRaisedEvent,
   VerdictEscalatedEvent,
@@ -128,6 +130,7 @@ export type {
   PhysicsModel,
   StrictlyEngineOptions,
   RecordSignalOptions,
+  ServerEvidence,
   SessionPrincipal,
 } from "./engine.js";
 

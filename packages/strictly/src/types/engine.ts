@@ -102,5 +102,25 @@ export interface RecordSignalOptions {
   readonly at?: Milliseconds;
 }
 
+/**
+ * Server-observed evidence reported by a host module (e.g. a mirage decoy hit).
+ *
+ * Unlike {@link TelemetrySignal}, this is trusted: it is produced by server-side
+ * logic, so it carries `source: "server"` and is not clamped below `kick`.
+ * It still never closes a socket or bans anyone — the host decides.
+ */
+export interface ServerEvidence {
+  /** Stable evidence code, e.g. `"mirage.hit"`. */
+  readonly code: string;
+  /** Suspicion points to add (clamped to `suspicion.maxScore`). */
+  readonly weight: number;
+  /** Severity for routing; defaults to `"warn"`. */
+  readonly severity?: "info" | "notice" | "warn" | "critical";
+  /** Structured evidence merged into the event detail. */
+  readonly detail?: JsonObject;
+  /** Human-readable explanation. */
+  readonly message?: string;
+}
+
 /** Convenience alias for the principal carried by a session snapshot. */
 export type SessionPrincipal = PrincipalId;

@@ -24,6 +24,7 @@ client binary and never violates server-side rules.
 | Elevation of privilege | Speed hack, teleport, replay | Server-side clock ratio, physics plausibility, replay window, state rules | A cheat that moves legally is invisible |
 | Automation | Scripted input | Client cadence hints + server rate/sequence/physics correlation | Hints are forgeable |
 | Statistical outlier | Ten bad matches, then five elite ones | `strictly-overwatch` median/MAD baseline, robust z-score, streak and consistency detectors | Cannot separate a cheater from a smurf, rank change or genuine improvement |
+| Entity enumeration / aimbot | ESP or aim snap at an invisible canary | `strictly-mirage` hidden decoys with real hitboxes; server-observed hit/aim/avoid evidence | Blind fire can hit a canary; third-party HUDs may read `hidden` entities |
 | Desync abuse | Teleport via lag | Prediction error + snap distance + dt bounds | Legitimate lag triggers the same signals |
 
 ## Detection notes and false positives
@@ -68,6 +69,13 @@ client binary and never violates server-side rules.
 Client telemetry must never cause `kick`; `engine.recordSignal()` enforces this.
 The same applies to behavioural evidence: overwatch's strongest verdict is
 `flag`, and its evidence reaches the engine through the same clamped channel.
+
+Mirage decoy evidence is different: it is **server-observed** and therefore
+reaches the engine through `reportServerEvidence()` without the client clamp. It
+can raise a session to `review` or `flag` on one clean hit, but a canary hit is
+still an inference (a legitimate player could blind-fire through it). Keep mirage
+gated behind `suspicionFloor`, run it in `shadowMode` first, and make sure the
+official client hides `hidden: true` entities everywhere.
 
 ## Abuse-case checklist
 

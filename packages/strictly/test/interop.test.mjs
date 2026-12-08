@@ -9,6 +9,7 @@ import { StrictlyEngine, ClockGuard } from "@martinsuii/strictly";
 import { FrameGuard, s, signEnvelope, EnvelopeAuthenticator } from "@martinsuii/strictly-ws";
 import { TelemetryClient, FrictionController } from "@martinsuii/strictly-client";
 import { OverwatchMonitor, resolveOverwatchConfig } from "@martinsuii/strictly-overwatch";
+import { MirageMonitor, resolveMirageConfig } from "@martinsuii/strictly-mirage";
 
 test("ESM: all packages resolve through their exports maps", async () => {
   assert.equal(typeof StrictlyEngine, "function");
@@ -19,6 +20,8 @@ test("ESM: all packages resolve through their exports maps", async () => {
   assert.equal(typeof signEnvelope, "function");
   assert.equal(typeof OverwatchMonitor, "function");
   assert.equal(typeof resolveOverwatchConfig, "function");
+  assert.equal(typeof MirageMonitor, "function");
+  assert.equal(typeof resolveMirageConfig, "function");
 });
 
 test("ESM: signed frame verifies end to end", () => {

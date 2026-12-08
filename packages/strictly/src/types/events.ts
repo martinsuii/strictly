@@ -35,6 +35,7 @@ export type ViolationCode =
   | "input_jitter"
   | "physics_violation"
   | "state_violation"
+  | "server_evidence"
   | "heartbeat_missed";
 
 /** All event types, including lifecycle and scoring events. */
@@ -166,6 +167,14 @@ export interface StateViolationDetail extends JsonObject {
   readonly actual?: JsonValue;
 }
 
+/** Detail payload for `server_evidence` (e.g. a mirage decoy hit). */
+export interface ServerEvidenceDetail extends JsonObject {
+  /** Host-supplied evidence code, e.g. `mirage.hit`. */
+  readonly evidenceCode: string;
+  /** Weight the host asked to add (before clamping). */
+  readonly requestedWeight: number;
+}
+
 /** Detail payload for `heartbeat_missed`. */
 export interface HeartbeatMissedDetail extends JsonObject {
   readonly consecutive: number;
@@ -242,6 +251,8 @@ export type InputJitterEvent = TypedEvent<"input_jitter", InputJitterDetail>;
 export type PhysicsViolationEvent = TypedEvent<"physics_violation", PhysicsViolationDetail>;
 /** An application rule rejected the proposed state. */
 export type StateViolationEvent = TypedEvent<"state_violation", StateViolationDetail>;
+/** Server-observed evidence reported by a host module (e.g. mirage decoys). */
+export type ServerEvidenceEvent = TypedEvent<"server_evidence", ServerEvidenceDetail>;
 /** A heartbeat/pong deadline elapsed. */
 export type HeartbeatMissedEvent = TypedEvent<"heartbeat_missed", HeartbeatMissedDetail>;
 /** Suspicion crossed a reporting threshold. */
@@ -281,6 +292,7 @@ export type StrictlyEvent =
   | InputJitterEvent
   | PhysicsViolationEvent
   | StateViolationEvent
+  | ServerEvidenceEvent
   | HeartbeatMissedEvent
   | SuspicionRaisedEvent
   | VerdictEscalatedEvent

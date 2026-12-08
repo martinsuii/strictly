@@ -92,6 +92,8 @@ tier: banning is a server decision.
   HMAC verification succeeds regardless of key order.
 - All timers are `unref()`'d where supported, and every signal is a no-op when
   the relevant DOM API is absent.
+- Mirage decoys arrive with `hidden: true`. Run every entity list through
+  `filterHiddenEntities()` before rendering, collision, aim assist or audio.
 
 ## Docs
 

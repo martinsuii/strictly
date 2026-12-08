@@ -76,6 +76,8 @@ export type { FrictionAction, FrictionConfig, FrictionInfo } from "./friction.js
 
 export { connect } from "./transport.js";
 export { canonicalJson } from "./canonical.js";
+export { filterHiddenEntities, isVisibleEntity } from "./filter.js";
+export type { HidableEntity } from "./filter.js";
 
 export type {
   Connection,

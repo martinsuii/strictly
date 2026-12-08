@@ -7,6 +7,7 @@
 - [WebSocket Guard](WebSocket-Guard)
 - [Client Telemetry](Client-Telemetry)
 - [Overwatch](Overwatch)
+- [Mirage](Mirage)
 - [Threat Model](Threat-Model)
 - [Operations](Operations)
 - [FAQ](FAQ)

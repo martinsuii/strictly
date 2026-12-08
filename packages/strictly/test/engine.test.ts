@@ -252,4 +252,32 @@ describe("StrictlyEngine", () => {
     assert.equal(result.accepted, true);
     assert.ok(types(result.violations).length === 0);
   });
+
+  it("accepts server-observed evidence without the client clamp", () => {
+    const { engine, sessionId } = createTestEngine();
+    const event = engine.reportServerEvidence(sessionId, {
+      code: "mirage.hit",
+      weight: 50,
+      detail: { decoyId: "mirage:1" },
+      message: "shot a decoy",
+    });
+
+    assert.ok(event !== null);
+    assert.equal(event.type, "server_evidence");
+    assert.equal(event.source, "server");
+    assert.equal(event.code, "mirage.hit");
+    assert.equal(event.detail["decoyId"], "mirage:1");
+
+    const snapshot = engine.snapshot(sessionId);
+    assert.equal(snapshot?.score, 50);
+    assert.equal(snapshot?.verdict, "review");
+  });
+
+  it("returns null for server evidence on an unknown session", () => {
+    const engine = new StrictlyEngine<TestState>();
+    assert.equal(
+      engine.reportServerEvidence("missing" as SessionId, { code: "x", weight: 1 }),
+      null,
+    );
+  });
 });

@@ -26,6 +26,10 @@ From `OverwatchMonitor`: `overwatch.signal` counts by `verdict`/`code`,
 `overwatch.assessment` verdict transitions, share of players currently latched
 (`assess(playerId)?.latched`), and the risk distribution from stored assessments.
 
+From `MirageMonitor`: `mirage.signal` counts by code (`hit`, `snap_aim`,
+`avoid`), decoys deployed per minute, hits per 1 000 sessions, and
+`hidden`-entity leak reports from the client (if your client can report them).
+
 ## Tuning starting points
 
 | Knob | Default | Guidance |
@@ -47,6 +51,10 @@ From `OverwatchMonitor`: `overwatch.signal` counts by `verdict`/`code`,
 | `overwatch.signalAt` | "review" | Set to "flag" during a shadow rollout |
 | `overwatch.metricThresholds` | `{}` | Add accuracy/K-D only after measuring real baselines |
 | `overwatch.latchMs` | 0 | 0 = hold until acknowledged; set e.g. 24 h for auto-expiry |
+| `mirage.suspicionFloor` | 6 | Only deploy decoys to sessions already worth watching |
+| `mirage.maxActive` | 3 | More is noisier and more expensive; 1–3 is plenty |
+| `mirage.hitWeight` | 40 | One hit = `review` on the default scale |
+| `mirage.shadowMode` | false | true for a measurement cohort only |
 
 ## Escalation workflow
 

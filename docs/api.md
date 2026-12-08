@@ -175,3 +175,27 @@ Signals: `overwatch.skill_jump`, `overwatch.win_streak`, `overwatch.unbeaten`,
 `overwatch.acknowledged`.
 
 Verdicts: `normal | watch | review | flag` — no `kick`, no ban, ever.
+
+## `@martinsuii/strictly-mirage`
+
+Invisible canary decoys with real hitboxes. Requires `@martinsuii/strictly`.
+
+### `new MirageMonitor({ engine, config, now, sink, playerFor })`
+
+Methods: `decorate(sessionId, { playerPosition, occupied, suspicion, at })`,
+`onShot(sessionId, { origin, direction, maxDistance })`,
+`onAim(sessionId, { origin, direction })`,
+`onMove(sessionId, { from, to })`, `decoys(sessionId)`, `despawnAll(sessionId)`,
+`attach(engine)`, `detach()`, `on(sink)`, `recent()`, `drain()`, `dispose()`.
+
+Signals: `mirage.hit` (40), `mirage.snap_aim` (12), `mirage.avoid` (6). Events:
+`mirage.signal`, `mirage.spawn`, `mirage.despawn`. Decoys carry `hidden: true`;
+filter them on the official client with `filterHiddenEntities()` from
+`@martinsuii/strictly-client`.
+
+### Core: `engine.reportServerEvidence(sessionId, evidence, at?)`
+
+Mirage reports through this new engine method. Unlike `recordSignal()` (client
+sourced, clamped below `kick`), server evidence is trusted: it uses normal
+suspicion math and emits `server_evidence` events with `source: "server"`.
+`ServerEvidence = { code, weight, severity?, detail?, message? }`.

@@ -51,6 +51,7 @@ import type {
 import type {
   InboundEnvelope,
   PhysicsModel,
+  ServerEvidence,
   StrictlyEngineOptions,
   TelemetrySignal,
 } from "./types/engine.js";
@@ -331,6 +332,55 @@ export class StrictlyEngine<TState = unknown> {
     if (context.reason === null) this.checkState(context);
 
     return this.finalize(context);
+  }
+
+  /**
+   * Report server-observed evidence (trusted, `source: "server"`).
+   *
+   * Intended for host modules that make detections outside the built-in guards,
+   * such as mirage decoy hits. Unlike {@link recordSignal}, the evidence is
+   * trusted: it participates in normal suspicion math and can reach any verdict.
+   * The engine still performs no action on its own.
+   *
+   * @param sessionId - Session the evidence belongs to.
+   * @param evidence - Code, weight, severity and structured detail.
+   * @param at - Server timestamp override.
+   * @returns The emitted event, or `null` for an unknown session.
+   */
+  reportServerEvidence(
+    sessionId: SessionId,
+    evidence: ServerEvidence,
+    at: number = this.now(),
+  ): StrictlyEvent | null {
+    const session = this.store.get(sessionId);
+    if (session === undefined) return null;
+
+    const timestamp = ms(at);
+    const weight = clamp(evidence.weight, 0, this.config.suspicion.maxScore);
+    const detail: JsonObject = {
+      evidenceCode: evidence.code,
+      requestedWeight: evidence.weight,
+      ...(evidence.detail ?? {}),
+    };
+
+    return this.applyViolation(
+      {
+        session,
+        envelope: { type: "evidence" },
+        at: timestamp,
+        dtMs: 0,
+        reason: null,
+        throttledUntil: null,
+        violations: [],
+      },
+      "server_evidence",
+      evidence.severity ?? "warn",
+      evidence.code,
+      evidence.message ?? "Server-observed evidence",
+      detail,
+      weight,
+      "server",
+    );
   }
 
   /**

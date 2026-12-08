@@ -274,6 +274,7 @@ export const defaultConfig: StrictlyConfig = Object.freeze({
       input_jitter: 1,
       physics_violation: 8,
       state_violation: 6,
+      server_evidence: 1,
       heartbeat_missed: 4,
     }),
     fallbackWeight: 1,

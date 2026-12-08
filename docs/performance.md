@@ -74,3 +74,14 @@ frame instead of re-parsing if the same envelope is inspected twice.
   otherwise you lose legitimate out-of-order tolerance.
 - Size `rate.buckets.move.capacity` to your maximum input burst (e.g. one second
   of input at your tick rate), not to your average.
+
+## Mirage canaries
+
+Decoy cost is O(decoy count) per shot, aim sample and movement segment, with a
+hard cap of `maxActive` (default 3) per session. Geometry allocates only for the
+small vector helpers; placement runs at most once per `spawnIntervalMs`
+(default 4 s). Nothing in `onShot`/`onAim`/`onMove` is O(world size).
+
+Client-side, `filterHiddenEntities()` is a single linear pass over the entity
+list. Run it once per frame and reuse the result for rendering, collision and
+aim assist.

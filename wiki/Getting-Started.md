@@ -14,6 +14,8 @@
 npm install @martinsuii/strictly @martinsuii/strictly-ws @martinsuii/strictly-client
 # optional behavioural layer:
 npm install @martinsuii/strictly-overwatch
+# optional decoy layer:
+npm install @martinsuii/strictly-mirage
 # optional, only if you use the ws binding:
 npm install ws
 ```
@@ -145,6 +147,36 @@ overwatch.recordMatch(playerId, { outcome: "win", performance: 91 });
 
 It fires **once** at `review` risk, then latches until `acknowledge()` /
 `reset()`. See **[Overwatch](Overwatch)** for detectors and tuning.
+
+## Add mirage decoys (optional)
+
+For sessions already above a suspicion floor, deploy invisible canaries with real
+hitboxes. Cheats that enumerate entities shoot them; the official client hides
+them with `filterHiddenEntities()`.
+
+```ts
+import { MirageMonitor } from "@martinsuii/strictly-mirage";
+import { filterHiddenEntities } from "@martinsuii/strictly-client";
+
+const mirage = new MirageMonitor({ engine });
+
+// once per broadcast
+const canaries = mirage.decorate(sessionId, {
+  playerPosition: player.position,
+  occupied: others.map((p) => p.position),
+});
+broadcast({ ...state, entities: [...state.entities, ...canaries] });
+
+// official client: never render the canaries
+const visible = filterHiddenEntities(state.entities);
+
+// when a shot resolves
+mirage.onShot(sessionId, { origin: eye, direction: aim });
+```
+
+A clean hit is 40 suspicion points (`review` immediately) and is reported through
+`engine.reportServerEvidence()` as trusted server evidence. Mirage never blocks
+movement, never absorbs damage, and never bans. See **[Mirage](Mirage)**.
 
 ## Run the demo
 
