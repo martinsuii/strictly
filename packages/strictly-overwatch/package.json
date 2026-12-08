@@ -1,6 +1,6 @@
 {
   "name": "@martinsuii/strictly-overwatch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Behavioural overwatch for strictly: learns a player's performance baseline from trusted match results, detects sudden implausible skill jumps, and signals the host through the core engine.",
   "keywords": [
     "anti-cheat",
@@ -38,7 +38,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@martinsuii/strictly": "0.1.0"
+    "@martinsuii/strictly": "^0.2.0"
   },
   "scripts": {
     "build": "node ../../scripts/build.mjs",

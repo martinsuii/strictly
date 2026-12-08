@@ -1,6 +1,6 @@
 {
   "name": "@martinsuii/strictly-client",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Browser-side telemetry and friction for strictly. All signals are untrusted hints that feed server-side corroboration; never a security boundary.",
   "keywords": [
     "anti-cheat",

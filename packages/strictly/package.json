@@ -1,6 +1,6 @@
 {
   "name": "@martinsuii/strictly",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Authoritative server-side anti-cheat engine: clock skew, replay/nonce, rate, physics and state validation with decaying suspicion scoring.",
   "keywords": [
     "anti-cheat",

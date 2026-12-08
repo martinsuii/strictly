@@ -4,11 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-07
 
 ### Added
 
-- `@martinsuii/strictly-mirage`: invisible canary decoys with real hitboxes
+- `@martinsuii/strictly-mirage` **0.1.0**: invisible canary decoys with real hitboxes
   (`entity`/`obstacle`/`pickup`) for sessions above a suspicion floor.
   Deterministic bounded spawning, TTL, placement away from real entities,
   ray/AABB + ray/capsule hit tests, near-miss aim snap, sustained-aim and
@@ -19,10 +19,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   trusted evidence without the client-telemetry clamp. 2 tests.
 - Client: `filterHiddenEntities()` / `isVisibleEntity()` so official clients
   cannot render mirage canaries. 5 tests.
-- `@martinsuii/strictly-overwatch`: behavioural anomaly detection with median/MAD
-  baselines, skill-jump/win-streak/unbeaten/metric/consistency detectors,
-  per-detector contribution decay, one-shot signal latch, and direct
-  `StrictlyEngine` attachment via `recordSignal()`. 24 tests.
+
+### Published
+
+- `@martinsuii/strictly@0.2.0`
+- `@martinsuii/strictly-ws@0.2.0`
+- `@martinsuii/strictly-client@0.2.0`
+- `@martinsuii/strictly-overwatch@0.2.0`
+- `@martinsuii/strictly-mirage@0.1.0`
+
+`strictly-overwatch` has no code changes in 0.2.0; it is republished only to
+move its core dependency to `^0.2.0`.
 
 ## [0.1.0] - 2026-12-04
 

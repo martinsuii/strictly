@@ -1,6 +1,6 @@
 {
   "name": "@martinsuii/strictly-ws",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "WebSocket transport guard for strictly: upgrade checks, frame caps, schema validation, sequence/nonce replay protection, heartbeats and outbound backpressure.",
   "keywords": [
     "anti-cheat",
@@ -54,7 +54,7 @@
     }
   },
   "dependencies": {
-    "@martinsuii/strictly": "0.1.0"
+    "@martinsuii/strictly": "^0.2.0"
   },
   "scripts": {
     "build": "node ../../scripts/build.mjs",
