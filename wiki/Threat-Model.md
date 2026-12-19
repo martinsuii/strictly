@@ -72,7 +72,9 @@ The same applies to behavioural evidence: overwatch's strongest verdict is
 
 Mirage decoy evidence is different: it is **server-observed** and therefore
 reaches the engine through `reportServerEvidence()` without the client clamp. It
-can raise a session to `review` or `flag` on one clean hit, but a canary hit is
+can raise a session sharply on one clean hit (40 points by default — `throttle`
+tier; raise `hitWeight` to 50+ if you want one hit to reach `review`), but a
+canary hit is
 still an inference (a legitimate player could blind-fire through it). Keep mirage
 gated behind `suspicionFloor`, run it in `shadowMode` first, and make sure the
 official client hides `hidden: true` entities everywhere.

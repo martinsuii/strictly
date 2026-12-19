@@ -174,7 +174,7 @@ const visible = filterHiddenEntities(state.entities);
 mirage.onShot(sessionId, { origin: eye, direction: aim });
 ```
 
-A clean hit is 40 suspicion points (`review` immediately) and is reported through
+A clean hit is 40 suspicion points (`throttle` tier; two hits cross `review`) and is reported through
 `engine.reportServerEvidence()` as trusted server evidence. Mirage never blocks
 movement, never absorbs damage, and never bans. See **[Mirage](Mirage)**.
 

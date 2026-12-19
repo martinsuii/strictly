@@ -70,9 +70,9 @@ mirage.onMove(sessionId, { from: previousPosition, to: position });
 | `mirage.snap_aim` | ray passes within `snapRadius`, or crosshair held in a 4° cone for `aimHoldMs` | 12 |
 | `mirage.avoid` | repeated movement skirting an invisible obstacle without touching it | 6 |
 
-One clean hit is 40 points — immediately `review` tier on the core suspicion
-scale. Weights are configurable; `mirage.signal` is emitted for the host either
-way.
+One clean hit is 40 points — `throttle` tier on the core suspicion scale, and a
+second hit (80) crosses `review` — and `mirage.signal` is emitted immediately for
+the host either way. Weights are configurable.
 
 ## Safety invariants
 

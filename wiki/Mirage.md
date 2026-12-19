@@ -43,7 +43,8 @@ rendering, collision, aim assist, audio and UI.
 
 Evidence goes to the core engine through `reportServerEvidence()`, so it is
 trusted (`source: "server"`) and not clamped like client telemetry. One hit is
-40 points — `review` tier immediately — but it is still the host's call.
+40 points — `throttle` tier immediately (50 is `review`, so two hits cross it) —
+but it is still the host's call.
 
 ## Safety rules
 
